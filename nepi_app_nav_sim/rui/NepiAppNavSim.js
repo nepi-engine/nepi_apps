@@ -33,7 +33,7 @@ import AsyncToggle from "./AsyncToggle"
 // position would add a revert timer with nothing to clear it. Every toggle here
 // that does reach the node stays an AsyncToggle.
 import Toggle from "react-toggle"
-import Styles from "./Styles"
+import "./NepiAppNavSim.css"
 
 import NepiIFConfig from "./Nepi_IF_Config"
 import NepiIFControls from "./Nepi_IF_Controls"
@@ -393,14 +393,9 @@ class NepiAppNavSim extends Component {
   // three kinds keep running whichever one is on screen.
   renderKindSelector() {
     const { kind, connected } = this.state
-    const selectStyle = {
-      backgroundColor: '#333', color: '#ddd',
-      border: '1px solid #555', borderRadius: 3,
-      padding: '2px 6px', fontSize: 12,
-    }
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-        <span style={{ fontSize: 11, color: '#aaa' }}>Simulator:</span>
+      <div className="nepi-app-nav-sim__selector-row">
+        <span className="nepi-app-nav-sim__caption">Simulator:</span>
         <select
           value={kind}
           onChange={(e) => {
@@ -410,7 +405,7 @@ class NepiAppNavSim extends Component {
             })
           }}
           disabled={!connected}
-          style={selectStyle}
+          className="nepi-app-nav-sim__select"
         >
           {KIND_ORDER.map(k => (
             <option key={k} value={k}>{KIND_CONFIGS[k].label}</option>
@@ -425,14 +420,9 @@ class NepiAppNavSim extends Component {
     const names    = this.state[cfg.namesKey]
     const selected = this.state[cfg.selectedKey]
     const renameIn = this.state[cfg.renameKey]
-    const selectStyle = {
-      backgroundColor: '#333', color: '#ddd',
-      border: '1px solid #555', borderRadius: 3,
-      padding: '2px 6px', fontSize: 12,
-    }
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-        <span style={{ fontSize: 11, color: '#aaa' }}>Instance:</span>
+      <div className="nepi-app-nav-sim__selector-row nepi-app-nav-sim__selector-row--instance">
+        <span className="nepi-app-nav-sim__caption">Instance:</span>
         <select
           value={selected}
           onChange={(e) => {
@@ -442,7 +432,7 @@ class NepiAppNavSim extends Component {
             })
           }}
           disabled={dis}
-          style={selectStyle}
+          className="nepi-app-nav-sim__select"
         >
           {names.map(n => <option key={n} value={n}>{n}</option>)}
         </select>
@@ -452,16 +442,16 @@ class NepiAppNavSim extends Component {
             sendStringMsg(this.getAppNamespace() + '/' + cfg.addTopic, newName)
           }}
           disabled={dis}
-          style={{ padding: '1px 8px', fontSize: 15, lineHeight: 1 }}
+          className="nepi-app-nav-sim__instance-button"
         >+</Button>
         <Button
           onClick={() => {
             sendStringMsg(this.getAppNamespace() + '/' + cfg.removeTopic, selected)
           }}
           disabled={dis || names.length <= 1}
-          style={{ padding: '1px 8px', fontSize: 15, lineHeight: 1 }}
+          className="nepi-app-nav-sim__instance-button"
         >×</Button>
-        <span style={{ fontSize: 11, color: '#aaa' }}>Name:</span>
+        <span className="nepi-app-nav-sim__caption">Name:</span>
         <Input
           id={cfg.renameInputId}
           value={renameIn}
@@ -484,7 +474,8 @@ class NepiAppNavSim extends Component {
             }
           }}
           disabled={dis}
-          style={{ width: 70, fontSize: 12 }}
+          className="nepi-app-nav-sim__name-input"
+          style={{ width: 70 }}
         />
       </div>
     )
@@ -501,13 +492,13 @@ class NepiAppNavSim extends Component {
         <Columns>
           <Column>
             <Label title={"Mavros Node"} />
-            <span style={{ fontSize: 12, color: gps_mavros_connected ? '#00cc44' : '#999' }}>
+            <span className={gps_mavros_connected ? "nepi-app-nav-sim__state nepi-app-nav-sim__state--linked" : "nepi-app-nav-sim__state nepi-app-nav-sim__state--idle"}>
               {gps_selected_mavros}
             </span>
           </Column>
           <Column>
             <Label title={"Moving"} />
-            <span style={{ fontSize: 12, color: gps_moving ? '#ff9900' : '#999' }}>
+            <span className={gps_moving ? "nepi-app-nav-sim__state nepi-app-nav-sim__state--active" : "nepi-app-nav-sim__state nepi-app-nav-sim__state--idle"}>
               {gps_moving ? "yes" : "no"}
             </span>
           </Column>
@@ -515,21 +506,21 @@ class NepiAppNavSim extends Component {
         <Columns>
           <Column>
             <Label title={"Latitude"} />
-            <span style={{ fontSize: 12, color: '#ddd' }}>{Number(gps_current_latitude).toFixed(7)}</span>
+            <span className="nepi-app-nav-sim__state">{Number(gps_current_latitude).toFixed(7)}</span>
           </Column>
           <Column>
             <Label title={"Longitude"} />
-            <span style={{ fontSize: 12, color: '#ddd' }}>{Number(gps_current_longitude).toFixed(7)}</span>
+            <span className="nepi-app-nav-sim__state">{Number(gps_current_longitude).toFixed(7)}</span>
           </Column>
         </Columns>
         <Columns>
           <Column>
             <Label title={"Altitude (m)"} />
-            <span style={{ fontSize: 12, color: '#ddd' }}>{Number(gps_current_altitude_m).toFixed(1)}</span>
+            <span className="nepi-app-nav-sim__state">{Number(gps_current_altitude_m).toFixed(1)}</span>
           </Column>
           <Column>
             <Label title={"Heading (deg)"} />
-            <span style={{ fontSize: 12, color: '#ddd' }}>{Number(gps_current_heading_deg).toFixed(1)}</span>
+            <span className="nepi-app-nav-sim__state">{Number(gps_current_heading_deg).toFixed(1)}</span>
           </Column>
         </Columns>
       </React.Fragment>
@@ -558,20 +549,15 @@ class NepiAppNavSim extends Component {
       readout = this.state.gps_mavros_connected ? 'mavlink bound' : 'no mavlink target'
       linked  = this.state.gps_mavros_connected
     }
-    const dotColor = linked ? '#00cc44' : (inst_enabled ? '#ff9900' : '#555')
+    const dotClass = linked ? "nepi-app-nav-sim__dot nepi-app-nav-sim__dot--linked"
+      : (inst_enabled ? "nepi-app-nav-sim__dot nepi-app-nav-sim__dot--active" : "nepi-app-nav-sim__dot nepi-app-nav-sim__dot--off")
     const dotTitle = linked
       ? (cfg.key === 'gps' ? "Injecting into a mavros node" : "Client connected")
       : (inst_enabled
           ? (cfg.key === 'gps' ? "Sim running, no mavlink target" : "Server running, no client")
           : "Sim disabled")
-    const dotStyle = {
-      display: 'inline-block', width: 10, height: 10,
-      borderRadius: '50%', backgroundColor: dotColor, marginLeft: 8,
-    }
     const divider = (
-      <div style={{ borderTop: "1px solid #555",
-                    marginTop: Styles.vars.spacing.small,
-                    marginBottom: Styles.vars.spacing.xs }} />
+      <div className="nepi-app-nav-sim__divider" />
     )
 
     // Sections split on the advanced flag rather than being sliced by index, so
@@ -597,8 +583,8 @@ class NepiAppNavSim extends Component {
         <Columns>
           <Column>
             <Label title={cfg.title} />
-            <span style={{ fontSize: 11, color: '#aaa' }}>{readout}</span>
-            <span style={dotStyle} title={dotTitle} />
+            <span className="nepi-app-nav-sim__caption">{readout}</span>
+            <span className={dotClass} title={dotTitle} />
           </Column>
           <Column>
             <AsyncToggle

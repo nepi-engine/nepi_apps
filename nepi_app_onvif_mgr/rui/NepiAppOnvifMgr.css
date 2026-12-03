@@ -1,0 +1,59 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  OnvifMgr (NepiAppOnvifMgr.js). The configuration boxes and the Apply
+  Changes button show an unsent edit in the edited-input colors, as their
+  inline styles did. Each rule names its primitive's class as well
+  (.nepi-input, .nepi-button), so it outranks that primitive's own text
+  color whatever order the stylesheets load in.
+
+  This file is installed flat into the RUI's src/ with every other app's
+  rui/ files, so its name must stay unique there.
+*/
+
+/* A configuration box with nothing unsent. */
+.nepi-input.nepi-app-onvif-mgr__config {
+  color: var(--nepi-color-input-text);
+  font-weight: normal;
+}
+
+/* A configuration box while an edit is unsent: the edited text and border,
+   as setElementStyleModified draws them on other pages. */
+.nepi-input.nepi-app-onvif-mgr__config--modified {
+  color: var(--nepi-color-input-modified);
+  font-weight: bold;
+}
+
+/* The modifier twice, so the edited border outranks the read-only border
+   of a disabled box (.nepi-input.nepi-input--disabled, the UUID box)
+   whatever order the stylesheets load in. */
+.nepi-input.nepi-app-onvif-mgr__config--modified.nepi-app-onvif-mgr__config--modified {
+  border-color: var(--nepi-color-input-modified);
+}
+
+/* Apply Changes. It only shows while an edit is unsent. */
+.nepi-button.nepi-app-onvif-mgr__apply {
+  color: var(--nepi-color-input-text);
+}
+
+.nepi-button.nepi-app-onvif-mgr__apply--modified {
+  color: var(--nepi-color-input-modified);
+}

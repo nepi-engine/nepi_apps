@@ -30,7 +30,7 @@ import ListBox from './ListBox';
 import './ListBox.css';
 import Select, { Option } from "./Select"
 import BooleanIndicator from "./BooleanIndicator"
-import Styles from "./Styles"
+import "./NepiAppOnvifMgr.css"
 
 import NepiIFControls from "./Nepi_IF_Controls"
 
@@ -437,8 +437,8 @@ class OnvifMgr extends Component {
       }
     }
 
-    let config_text_color = (selectedDeviceConfigModified)? Styles.vars.colors.red : Styles.vars.colors.black
-    let config_text_weight = (selectedDeviceConfigModified)? "bold" : "normal"
+    let config_text_class = (selectedDeviceConfigModified)? "nepi-app-onvif-mgr__config nepi-app-onvif-mgr__config--modified" : "nepi-app-onvif-mgr__config"
+    let apply_button_class = (selectedDeviceConfigModified)? "nepi-app-onvif-mgr__apply nepi-app-onvif-mgr__apply--modified" : "nepi-app-onvif-mgr__apply"
 
     let uuid_for_config_text_field = selectedDeviceUUID
      
@@ -457,7 +457,6 @@ class OnvifMgr extends Component {
               items={detectedDeviceDevNamesForListBox} 
               selectedItem={this.state.selectedDeviceConfigDevicename} 
               onSelect={this.handleUUIDSelection} 
-              style={{ color: 'black', backgroundColor: 'white' }}
             />
           </Section>
         </Column>
@@ -468,13 +467,12 @@ class OnvifMgr extends Component {
               items={configuredDevicesDevNamesForListBox} 
               selectedItem={this.state.selectedDeviceConfigDevicename}
               onSelect={this.handleUUIDSelection} 
-              style={{ color: 'black', backgroundColor: 'white' }} 
             />
           </Section>
         </Column>
         <Column equalWidth={false}>
           <Section title={selectedDeviceConfigDevName? selectedDeviceConfigDevName : ''}>
-            <label style={{fontWeight: 'bold'}}>
+            <label className="nepi-field-label">
               {"Status"}
             </label>
             <Columns>
@@ -527,15 +525,16 @@ class OnvifMgr extends Component {
 
               </Column>
             </Columns>
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-            <label style={{fontWeight: 'bold'}}>
+            <div className="nepi-divider"/>
+            <label className="nepi-field-label">
               {"Configuration"}
             </label>
             <Label title={"UUID"}>
               <Input
                 id={'onvif_uuid_textbox'} 
                 value={uuid_for_config_text_field} 
-                style={{width: '100%', color: config_text_color, fontWeight: config_text_weight}}
+                className={config_text_class}
+                style={{width: '100%'}}
                 onChange={this.onChangeTextField}
                 disabled={(detectedDeviceUUIDsForListBox.includes(uuid_for_config_text_field))} 
               />
@@ -544,7 +543,8 @@ class OnvifMgr extends Component {
               <Input
                 id={'node_base_name_texbox'} 
                 value={selectedDeviceConfigBasename} 
-                style={{width: '100%', color: config_text_color, fontWeight: config_text_weight}}
+                className={config_text_class}
+                style={{width: '100%'}}
                 onChange={this.onChangeTextField}
               />
             </Label>
@@ -552,7 +552,8 @@ class OnvifMgr extends Component {
               <Input
                 id={'onvif_username_textbox'} 
                 value={selectedDeviceConfigUsername} 
-                style={{width: '100%', color: config_text_color, fontWeight: config_text_weight}}
+                className={config_text_class}
+                style={{width: '100%'}}
                 onChange={this.onChangeTextField}
               />
             </Label>
@@ -560,7 +561,8 @@ class OnvifMgr extends Component {
               <Input
                 id={'onvif_password_textbox'} 
                 value={selectedDeviceConfigPassword} 
-                style={{width: '100%', color: config_text_color, fontWeight: config_text_weight}}
+                className={config_text_class}
+                style={{width: '100%'}}
                 onChange={this.onChangeTextField}
               />
             </Label>
@@ -627,7 +629,7 @@ class OnvifMgr extends Component {
               <Button
                 id="create_config_button"
                 onClick={() => {this.handleUpdateConfigClick(uuid_for_config_text_field)}} 
-                style={{color: config_text_color}}
+                className={apply_button_class}
                 hidden={!selectedDeviceConfigModified}
               >
                 {"Apply Changes"}

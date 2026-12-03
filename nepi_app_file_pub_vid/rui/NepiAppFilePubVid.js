@@ -24,7 +24,6 @@ import { Columns, Column } from "./Columns"
 import Select, { Option } from "./Select"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import BooleanIndicator from "./BooleanIndicator"
 
 
@@ -232,7 +231,7 @@ class FilePubVidApp extends Component {
 
           <Label title={"Current File"} >
           </Label>
-          <pre style={{ height: "25px", overflowY: "auto" }}>
+          <pre className="nepi-scroll-box nepi-scroll-box--line">
             {this.state.current_file}
           </pre>
 
@@ -240,7 +239,7 @@ class FilePubVidApp extends Component {
             { (controlsNamespace !== null && controlsNamespace.indexOf('null') === -1) ?
 
               <React.Fragment>
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
                 <Label title={"Publish Controls"} />
                 <NepiIFControls
                   key={controlsNamespace}
@@ -257,7 +256,7 @@ class FilePubVidApp extends Component {
         </div>
 
 
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+            <div className="nepi-divider"/>
 
               <NepiIFConfig
                               namespace={appNamespace}
@@ -334,7 +333,7 @@ class FilePubVidApp extends Component {
     return (
 
 
-            <div style={{ display: 'flex' }}>
+            <div className="nepi-flex-row">
               <div style={{ width: '70%' }}>
 
 
@@ -354,17 +353,17 @@ class FilePubVidApp extends Component {
               <div style={{ width: '27%' }}>
 
 
-                      <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                      <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                       {"Select Folder"}
                     </label>
 
-                      <div onClick={this.toggleViewableFolders} style={{backgroundColor: Styles.vars.colors.grey0}}>
-                        <Select style={{width: "10px"}}/>
+                      <div onClick={this.toggleViewableFolders} className="nepi-pick-list__header">
+                        <Select className="nepi-pick-list__arrow"/>
                       </div>
                       <div hidden={viewableFolders === false}>
                       {folderOptions.map((folder) =>
-                      <div onClick={this.onChangeFolderSelection}>
-                        <body value = {folder} style={{color: Styles.vars.colors.black}}>{folder}</body>
+                      <div onClick={this.onChangeFolderSelection} className="nepi-pick-list__item">
+                        <body value = {folder} className="nepi-pick-list__text">{folder}</body>
                       </div>
                       )}
                       </div>
@@ -372,7 +371,7 @@ class FilePubVidApp extends Component {
 
                           <Label title={"Current Folder"} >
                         </Label>
-                        <pre style={{ height: "50px", overflowY: "auto" }}>
+                        <pre className="nepi-scroll-box" style={{ height: "50px" }}>
                           {this.state.current_folder}
                         </pre>
 

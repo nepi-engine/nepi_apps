@@ -1,0 +1,160 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  NepiAppNavSim (NepiAppNavSim.js): the simulator and instance selector
+  rows, the header readout and its status dot, the GPS state readouts, and
+  the divider between sections, in the Direction A look: the selects take
+  the shared Select look on the select-compact roles, the + and x buttons
+  are at least size-target-min wide, and the status dot uses the indicator
+  looks (layout.css's .nepi-indicator, repeated here on the app's own
+  modifiers). A state picked at runtime is a modifier, chosen in the JSX
+  with the same condition as before.
+
+  This file is installed flat into the RUI's src/ with every other app's
+  rui/ files, so its name must stay unique there.
+*/
+
+/* The Simulator row above the panel. */
+.nepi-app-nav-sim__selector-row {
+  display: flex;
+  align-items: center;
+  gap: var(--nepi-space-small);
+  margin-bottom: var(--nepi-space-small);
+}
+
+/* The Instance row, which sits closer to the panel below it. */
+.nepi-app-nav-sim__selector-row--instance {
+  margin-bottom: var(--nepi-space-small);
+}
+
+/* The Simulator, Instance and Name captions and the header's port
+   readout. */
+.nepi-app-nav-sim__caption {
+  font-size: var(--nepi-font-size-small);
+  color: var(--nepi-color-text-caption);
+}
+
+/* The native simulator and instance selects, in Select's look (Select.css)
+   on the select-compact roles. */
+.nepi-app-nav-sim__select {
+  min-height: var(--nepi-size-control);
+  padding: 0 12px;
+  border: var(--nepi-border-width) solid var(--nepi-color-select-compact-border);
+  border-radius: var(--nepi-radius-control);
+  background-color: var(--nepi-color-select-compact-bg);
+  color: var(--nepi-color-select-compact-text);
+  font-size: var(--nepi-font-size-label);
+  font-weight: var(--nepi-font-weight-regular);
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.nepi-app-nav-sim__select:hover {
+  background-color: var(--nepi-color-control-bg-hover);
+  border-color: var(--nepi-color-control-border-hover);
+}
+
+/* Focus: the border and a halo, like Select and Input. */
+.nepi-app-nav-sim__select:focus-visible {
+  outline: none;
+  border-color: var(--nepi-color-focus-ring);
+  box-shadow: 0 0 0 var(--nepi-focus-halo-width) var(--nepi-color-focus-halo);
+}
+
+.nepi-app-nav-sim__select:disabled {
+  background-color: var(--nepi-color-control-disabled-bg);
+  border-color: var(--nepi-color-control-disabled-border);
+  color: var(--nepi-color-control-disabled-text);
+  cursor: not-allowed;
+}
+
+/* The + and x instance buttons: Button's height, narrow, and at least
+   size-target-min wide. Names .nepi-button as well, so its padding
+   outranks Button's own whatever order the stylesheets load in. */
+.nepi-button.nepi-app-nav-sim__instance-button {
+  min-width: var(--nepi-size-target-min);
+  padding: 0 var(--nepi-space-small);
+  font-size: var(--nepi-font-size-regular);
+  line-height: var(--nepi-line-height-small);
+}
+
+/* The rename box. Its width stays inline. Names .nepi-input as well, so
+   the small size outranks Input's own whatever order the stylesheets load
+   in. */
+.nepi-input.nepi-app-nav-sim__name-input {
+  font-size: var(--nepi-font-size-small);
+}
+
+/* The status dot beside the header readout, in the indicator looks: state
+   shows by shape as well as color. */
+.nepi-app-nav-sim__dot {
+  display: inline-block;
+  width: var(--nepi-size-indicator);
+  height: var(--nepi-size-indicator);
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-left: var(--nepi-space-small);
+}
+
+/* A client is connected, or the GPS sim is bound to a mavros node: on, a
+   filled dot with a halo. */
+.nepi-app-nav-sim__dot--linked {
+  background-color: var(--nepi-color-status-linked);
+  box-shadow: 0 0 0 var(--nepi-halo-width) var(--nepi-color-status-ok-halo);
+}
+
+/* Enabled, with nothing linked yet: pending, a thick ring. */
+.nepi-app-nav-sim__dot--active {
+  border: 4px solid var(--nepi-color-status-active);
+}
+
+/* The instance is disabled: off, a thin ring. */
+.nepi-app-nav-sim__dot--off {
+  border: 2px solid var(--nepi-color-status-disabled);
+}
+
+/* The GPS kind's read-only state: Mavros Node, Moving and the position. */
+.nepi-app-nav-sim__state {
+  font-size: var(--nepi-font-size-small);
+  color: var(--nepi-color-text-readout);
+}
+
+/* Mavros Node while bound to one. */
+.nepi-app-nav-sim__state--linked {
+  color: var(--nepi-color-status-linked);
+}
+
+/* Moving while the sim is moving. */
+.nepi-app-nav-sim__state--active {
+  color: var(--nepi-color-status-active);
+}
+
+/* Mavros Node while unbound, and Moving while still. */
+.nepi-app-nav-sim__state--idle {
+  color: var(--nepi-color-status-idle);
+}
+
+/* The divider above each section of the panel. */
+.nepi-app-nav-sim__divider {
+  border-top: var(--nepi-border-width) solid var(--nepi-color-divider-subtle);
+  margin-top: var(--nepi-space-small);
+  margin-bottom: var(--nepi-space-xs);
+}

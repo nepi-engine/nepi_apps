@@ -25,7 +25,6 @@ import { observer, inject } from "mobx-react"
 import Section from "./Section"
 import { Columns, Column } from "./Columns"
 import Label from "./Label"
-import Styles from "./Styles"
 
 import NepiIFImageViewersSelector from "./Nepi_IF_ImageViewersSelector"
 import NepiIFSaveData from "./Nepi_IF_SaveData"
@@ -247,7 +246,7 @@ class ImageViewerApp extends Component {
 
       <React.Fragment>
 
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+            <div className="nepi-divider"/>
             <Label title={"Image Viewer Controls"} />
 
               <NepiIFControls
@@ -270,7 +269,7 @@ class ImageViewerApp extends Component {
     
       <React.Fragment>
 
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
 
                   <NepiIFSaveData
                     saveNamespace={allSaveNamespace}
