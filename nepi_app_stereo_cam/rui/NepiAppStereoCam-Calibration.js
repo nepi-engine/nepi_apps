@@ -27,7 +27,7 @@ import Input from "./Input"
 import Button, { ButtonMenu } from "./Button"
 import Styles from "./Styles"
 
-import { onChangeSwitchStateValue } from "./Utilities"
+import { onChangeSwitchStateValue, setElementStyleModified, clearElementStyleModified } from "./Utilities"
 import { downloadCalibrationTarget } from "./NepiAppStereoCam-CalibrationTarget"
 
 // Stereo calibration panel.
@@ -122,14 +122,14 @@ class NepiAppStereoCamCalibration extends Component {
     }
   }
 
-  // Track typing locally and flag the box as modified (red) until saved.
+  // Track typing locally and flag the box as modified (amber) until saved.
   onUpdateBoardValue(event, key, id) {
     const updates = {}
     updates[key] = event.target.value
     this.setState(updates)
     const el = document.getElementById(id)
     if (el) {
-      el.style.color = Styles.vars.colors.red
+      setElementStyleModified(el)
     }
   }
 
@@ -150,7 +150,7 @@ class NepiAppStereoCamCalibration extends Component {
     this.setState(updates)
     const el = document.getElementById(id)
     if (el) {
-      el.style.color = Styles.vars.colors.black
+      clearElementStyleModified(el)
     }
   }
 
@@ -158,7 +158,7 @@ class NepiAppStereoCamCalibration extends Component {
     this.setState({ calib_file: event.target.value })
     const el = document.getElementById("calib_file")
     if (el) {
-      el.style.color = Styles.vars.colors.red
+      setElementStyleModified(el)
     }
   }
 
@@ -175,7 +175,7 @@ class NepiAppStereoCamCalibration extends Component {
     this.setState({ calib_file: null })
     const el = document.getElementById("calib_file")
     if (el) {
-      el.style.color = Styles.vars.colors.black
+      clearElementStyleModified(el)
     }
   }
 
@@ -262,9 +262,8 @@ class NepiAppStereoCamCalibration extends Component {
     const can_solve = capture_count >= min_captures
 
     // Red until a calibration is loaded and rectifying, so the operator can
-    // tell at a glance whether depth is metric or guessed. (Only .red/.black
-    // are used anywhere else in this app's RUI, so stick to those.)
-    const loaded_color = calib_loaded ? Styles.vars.colors.black : Styles.vars.colors.red
+    // tell at a glance whether depth is metric or guessed.
+    const loaded_color = calib_loaded ? Styles.vars.color.text : Styles.vars.colors.red
 
     return (
       <React.Fragment>
@@ -299,7 +298,7 @@ class NepiAppStereoCamCalibration extends Component {
               flag it red. */}
           <Label title={"Epipolar RMS (px)"}>
             <div style={{ color: (epipolar_rms >= 1.0)
-              ? Styles.vars.colors.red : Styles.vars.colors.black }}>
+              ? Styles.vars.colors.red : Styles.vars.color.text }}>
               {epipolar_rms > 0.0 ? epipolar_rms.toFixed(3) : "---"}
             </div>
           </Label>

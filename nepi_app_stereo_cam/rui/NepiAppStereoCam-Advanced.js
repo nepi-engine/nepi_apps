@@ -28,7 +28,7 @@ import Styles from "./Styles"
 
 import NepiIFControls from "./Nepi_IF_Controls"
 
-import { onChangeSwitchStateValue } from "./Utilities"
+import { onChangeSwitchStateValue, setElementStyleModified, clearElementStyleModified } from "./Utilities"
 
 // Advanced Controls panel.
 //
@@ -130,12 +130,12 @@ class NepiAppStereoCamAdvanced extends Component {
     return parseFloat(Number(value).toFixed(1)).toString()
   }
 
-  // Track typing locally and flag the box as modified (red) until saved.
+  // Track typing locally and flag the box as modified (amber) until saved.
   onUpdateMaxFramerate(event) {
     this.setState({ max_framerate: event.target.value })
     const el = document.getElementById("max_framerate")
     if (el) {
-      el.style.color = Styles.vars.colors.red
+      setElementStyleModified(el)
     }
   }
 
@@ -154,7 +154,7 @@ class NepiAppStereoCamAdvanced extends Component {
     this.setState({ max_framerate: null })
     const el = document.getElementById("max_framerate")
     if (el) {
-      el.style.color = Styles.vars.colors.black
+      clearElementStyleModified(el)
     }
   }
 
@@ -195,7 +195,7 @@ class NepiAppStereoCamAdvanced extends Component {
         </Label>
 
         <Label title={"Effective Rate (Hz)"}>
-          <div style={{ color: rate_shortfall ? Styles.vars.colors.red : Styles.vars.colors.black }}>
+          <div style={{ color: rate_shortfall ? Styles.vars.colors.red : Styles.vars.color.text }}>
             {(effective !== undefined) ? effective.toFixed(1) : "---"}
           </div>
         </Label>
@@ -250,14 +250,14 @@ class NepiAppStereoCamAdvanced extends Component {
           <React.Fragment>
             <Label title={"Depth State"} />
             <div style={{ wordWrap: "break-word",
-                          color: measured ? Styles.vars.colors.black : Styles.vars.colors.red }}>
+                          color: measured ? Styles.vars.color.text : Styles.vars.colors.red }}>
               {depth_message}
             </div>
           </React.Fragment>
         ) : null}
 
         <Label title={"Valid Depth Pixels (%)"}>
-          <div style={{ color: measured ? Styles.vars.colors.black : Styles.vars.colors.red }}>
+          <div style={{ color: measured ? Styles.vars.color.text : Styles.vars.colors.red }}>
             {measured ? (valid_ratio * 100.0).toFixed(1) : "---"}
           </div>
         </Label>
