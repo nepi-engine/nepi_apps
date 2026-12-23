@@ -2121,7 +2121,7 @@ class GpsSimInstance:
                 if new_geo[ind] == HOLD_SENTINEL:  # use current value for this axis
                     new_geo[ind] = org_geo[ind]
             delta_geo = new_geo - org_geo
-            move_dist_m = nepi_nav.distance_geopoints(org_geo, new_geo)
+            move_dist_m = nepi_nav.get_distance_from_geopoints(org_geo, new_geo)
 
             # Update simulated heading from the horizontal direction of travel
             self._updateHeading(org_geo, new_geo)
